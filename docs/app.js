@@ -6,6 +6,12 @@ document.getElementById('theme').addEventListener('click',function(){
   var t=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=t;
   try{localStorage.setItem('bb-theme',t);}catch(e){}
 });
+// mobile menu
+var navEl=document.querySelector('.nav'),menuBtn=document.getElementById('menu');
+if(menuBtn){
+  menuBtn.addEventListener('click',function(){var o=navEl.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o?'true':'false');});
+  document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){navEl.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');});});
+}
 // GitHub link placeholder: set once, in one place
 var GITHUB='https://github.com/osimodev/boxbrowse';
 document.querySelectorAll('[data-github]').forEach(function(a){a.href=GITHUB;});

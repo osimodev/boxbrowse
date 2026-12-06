@@ -25,4 +25,4 @@ python tests/run_tests.py --public # also hits example.com, Wikipedia, httpbin
 Small and focused. Describe what the bot sees before and after. By contributing you agree your work is released under the MIT licence.
 
 ## Support line
-The README footer line stays as is.
+The closing line of the README (and of every osimodev repo README) stays as is: "If you installed it and enjoyed it, don't buy us a coffee. All I ask is that you watch at least one of our YouTube videos in full."

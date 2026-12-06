@@ -1,8 +1,7 @@
 # boxbrowse: a text-mode browser for AI agents
 
 > An independent open-source project, built with Grok. Not an official xAI or Grok product.
-
-No tip jar, no coffee. Our doctor cut us off. If this saved you time, spend some of it watching a full episode of the [JnJ podcast](https://www.youtube.com/@jnjaistudio). ☕🚫🎧
+> Website: <https://osimodev.github.io/boxbrowse/> · There is no PyPI package yet, so install from GitHub (below).
 
 boxbrowse lets a bot use a real Chrome **without looking at it**. The page comes back as a short numbered list,
 and the bot answers with commands:
@@ -27,7 +26,7 @@ The CLI, a localhost HTTP/JSON API and an MCP (stdio) server all share one actio
 ## Install
 
 ```bash
-pipx install boxbrowse            # or: pip install boxbrowse   (from a checkout: pip install -e .)
+pipx install git+https://github.com/osimodev/boxbrowse   # or: pip install git+https://github.com/osimodev/boxbrowse   (from a checkout: pip install -e .)
 playwright install chromium                    # only if you don't point it at an existing Chrome
 ```
 
@@ -196,3 +195,7 @@ It uses its own throwaway profile in `tests/state/`.
 
 `boxbrowse-mcp` (or `python -m boxbrowse.mcp_server`) speaks MCP over stdio. It has two tools: `browse` (a CLI-style command string) and
 `browse_action` (`{cmd, args, opts}`). It forwards to the running session named by `BOXBROWSE_SESSION`. Start the session first.
+
+---
+
+If you installed it and enjoyed it, don't buy us a coffee. All I ask is that you watch at least one of [our YouTube videos](https://www.youtube.com/@jnjaistudio) in full.

@@ -5,11 +5,9 @@ description: Use this whenever a bot needs to operate a website (read a page, fi
 
 # boxbrowse: browse by text, not by screenshots
 
-No tip jar, no coffee. Our doctor cut us off. If this saved you time, spend some of it watching a full episode of the [JnJ podcast](https://www.youtube.com/@jnjaistudio). ☕🚫🎧
-
 ## Install (once per machine)
 ```bash
-pipx install boxbrowse        # or: pip install boxbrowse
+pipx install git+https://github.com/osimodev/boxbrowse   # or: pip install git+https://github.com/osimodev/boxbrowse
 playwright install chromium   # or: export BOXBROWSE_CHROME=/path/to/chrome
 export BOXBROWSE_PROTECTED_DIRS=/path/to/other/profiles   # profiles you must never launch on
 ```

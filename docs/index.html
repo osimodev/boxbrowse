@@ -8,8 +8,22 @@
 <meta property="og:title" content="boxbrowse: browse by text, not screenshots">
 <meta property="og:description" content="A free, open-source text-mode browser for AI agents. Fast, learns your habits, and refuses to pay or send without a yes.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="boxbrowse">
+<meta property="og:url" content="https://osimodev.github.io/boxbrowse/">
+<meta property="og:image" content="https://osimodev.github.io/boxbrowse/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="boxbrowse: let your bot use the web without looking at it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="boxbrowse: browse by text, not screenshots">
+<meta name="twitter:description" content="A free, open-source text-mode browser for AI agents. Fast, learns your habits, and refuses to pay or send without a yes.">
+<meta name="twitter:image" content="https://osimodev.github.io/boxbrowse/og-image.png">
+<link rel="canonical" href="https://osimodev.github.io/boxbrowse/">
 <meta name="theme-color" content="#0b0d10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M8 10h16M8 16h10M8 22h13' stroke='%2345e0a5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
 <script>
 (function(){try{var t=localStorage.getItem('bb-theme');if(!t&&window.matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -20,10 +34,11 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="boxbrowse home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>boxbrowse</a>
-    <nav class="links" aria-label="Sections">
-      <a href="#why">Why</a><a href="#features">Features</a><a href="#install">Install</a><a href="#works-with">Works with</a><a href="#safety">Safety</a><a href="#faq">FAQ</a>
+    <nav class="links" id="nav-links" aria-label="Sections">
+      <a href="#why">Why</a><a href="#features">Features</a><a href="#install">Install</a><a href="#use-cases">Use cases</a><a href="#safety">Safety</a><a href="#releases">Releases</a><a href="#faq">FAQ</a><a class="yt" href="https://www.youtube.com/@jnjaistudio" target="_blank" rel="noopener">YouTube</a>
     </nav>
     <div class="nav-right">
+      <button class="icon-btn menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true">☰</span></button>
       <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark and light theme" title="Toggle theme"><span aria-hidden="true">◐</span></button>
       <a class="btn small" data-github href="https://github.com/osimodev/boxbrowse">GitHub</a>
     </div>
@@ -41,10 +56,10 @@
         <a class="btn primary" href="#install">Install in one line</a>
         <a class="btn" href="#quickstart">See the quickstart</a>
       </div>
-      <div class="install-line" data-copy="pipx install boxbrowse">
-        <span class="prompt">$</span><code>pipx install boxbrowse</code><button type="button" class="copy" aria-label="Copy install command">Copy</button>
+      <div class="install-line" data-copy="pipx install git+https://github.com/osimodev/boxbrowse">
+        <span class="prompt">$</span><code>pipx install git+https://github.com/osimodev/boxbrowse</code><button type="button" class="copy" aria-label="Copy install command">Copy</button>
       </div>
-      <p class="fine">Linux and macOS with Python 3.9+. An independent project built with Grok. Not an official xAI or Grok product.</p>
+      <p class="fine">Linux and macOS with Python 3.9+, installed straight from GitHub (a PyPI release is on the roadmap). An independent project built with Grok. Not an official xAI or Grok product.</p>
     </div>
     <div class="term" id="term" aria-label="Animated terminal demo of boxbrowse">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
@@ -69,7 +84,20 @@
   </div>
 </section>
 
-<section id="why" class="sec">
+<section id="what" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">What is boxbrowse?</p>
+    <h2>A browser your bot can read and drive in plain text.</h2>
+    <p class="sub">Most agents that use websites take a screenshot, guess where to click and hope. boxbrowse gives them the page as a short list they can answer by number, and it keeps a hand on the brakes.</p>
+    <ol class="steps">
+      <li><span>01</span><h3>It lives on your machine</h3><p>A small daemon keeps a real Chrome open on your Linux or Mac computer, or attaches to a window you are already logged in to. Your cookies and logins stay where they are.</p></li>
+      <li><span>02</span><h3>Your bot uses it like a tool</h3><p>Run shell commands, call the localhost HTTP API or add the MCP server. All three share one action schema, so any agent that can run a command can browse.</p></li>
+      <li><span>03</span><h3>It is yours</h3><p>Free and open source under the MIT licence, with no account, no paid tier and no telemetry. State lives in plain files in <code>~/.boxbrowse</code>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="why" class="sec alt">
   <div class="wrap">
     <p class="eyebrow">Why</p>
     <h2>Screenshots make bots slow, costly and clumsy.</h2>
@@ -106,7 +134,7 @@
   </div>
 </section>
 
-<section id="how" class="sec alt">
+<section id="how" class="sec">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
     <h2>Three steps, and it gets faster every time.</h2>
@@ -118,7 +146,7 @@
   </div>
 </section>
 
-<section id="features" class="sec">
+<section id="features" class="sec alt">
   <div class="wrap">
     <p class="eyebrow">Features</p>
     <h2>Everything a bot needs to run a browser, and nothing that needs eyes.</h2>
@@ -139,7 +167,7 @@
   </div>
 </section>
 
-<section id="compare" class="sec alt">
+<section id="compare" class="sec">
   <div class="wrap">
     <p class="eyebrow">At a glance</p>
     <h2>Screenshots, raw HTML, or boxbrowse.</h2>
@@ -159,7 +187,7 @@
   </div>
 </section>
 
-<section id="install" class="sec">
+<section id="install" class="sec alt">
   <div class="wrap">
     <p class="eyebrow">Install</p>
     <h2>One command, then point it at a Chrome.</h2>
@@ -169,21 +197,35 @@
         <button role="tab" aria-selected="false" data-tab="pip">pip</button>
         <button role="tab" aria-selected="false" data-tab="src">from source</button>
       </div>
-      <div class="tabpane" data-pane="pipx"><pre data-copy="pipx install boxbrowse&#10;playwright install chromium"><code><span class="c"># installs the CLI in its own environment</span>
-pipx install boxbrowse
+      <div class="tabpane" data-pane="pipx"><pre data-copy="pipx install git+https://github.com/osimodev/boxbrowse&#10;playwright install chromium"><code><span class="c"># installs the CLI in its own environment</span>
+pipx install git+https://github.com/osimodev/boxbrowse
 playwright install chromium   <span class="c"># or: export BOXBROWSE_CHROME=/path/to/chrome</span></code></pre><button class="copy" type="button">Copy</button></div>
-      <div class="tabpane" data-pane="pip" hidden><pre data-copy="python3 -m venv .venv &amp;&amp; . .venv/bin/activate&#10;pip install boxbrowse&#10;playwright install chromium"><code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate
-pip install boxbrowse
+      <div class="tabpane" data-pane="pip" hidden><pre data-copy="python3 -m venv .venv &amp;&amp; . .venv/bin/activate&#10;pip install git+https://github.com/osimodev/boxbrowse&#10;playwright install chromium"><code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install git+https://github.com/osimodev/boxbrowse
 playwright install chromium</code></pre><button class="copy" type="button">Copy</button></div>
       <div class="tabpane" data-pane="src" hidden><pre data-copy="git clone https://github.com/osimodev/boxbrowse&#10;cd boxbrowse &amp;&amp; pip install -e .&#10;python tests/run_tests.py"><code>git clone https://github.com/osimodev/boxbrowse
 cd boxbrowse &amp;&amp; pip install -e .
 python tests/run_tests.py   <span class="c"># offline tests, local fixtures only</span></code></pre><button class="copy" type="button">Copy</button></div>
     </div>
-    <p class="fine">Needs Python 3.9 or newer. It depends only on Playwright and PyYAML. Configuration is env vars and flags, with state in <code>~/.boxbrowse</code> by default.</p>
+    <p class="fine">Needs Python 3.9 or newer. It depends only on Playwright and PyYAML. Configuration is env vars and flags, with state in <code>~/.boxbrowse</code> by default. There is no PyPI package yet, so <code>pipx install boxbrowse</code> will not work today.</p>
+
+    <h3 class="mt">Platforms</h3>
+    <div class="grid three plat">
+      <article class="f"><span class="badge ok">Tested</span><h3>Linux</h3><p>Where it is built and used every day. CI runs the offline tests on Ubuntu with Python 3.10 and 3.12.</p></article>
+      <article class="f"><span class="badge">Expected to work</span><h3>macOS</h3><p>Plain Python, Playwright and Unix sockets, so it should run unchanged. It has not been through CI on a Mac yet. Please tell us what you find.</p></article>
+      <article class="f"><span class="badge warn">Use WSL2</span><h3>Windows</h3><p>Not supported natively because the daemon uses Unix sockets. Inside WSL2 it follows the Linux instructions.</p></article>
+    </div>
+
+    <h3 class="mt">After the install</h3>
+    <ol class="steps after">
+      <li><span>01</span><h3>Start a browser</h3><p>Run <code>boxbrowse start --launch</code> for a private headless Chrome, or attach to your own with <code>--cdp</code>.</p></li>
+      <li><span>02</span><h3>Open a page</h3><p><code>boxbrowse open https://example.com</code> prints the numbered list straight away.</p></li>
+      <li><span>03</span><h3>Send your first command</h3><p>Try <code>click 1</code> or <code>click "@Learn more"</code>, then read the diff. Add the skill file so your bot knows the loop.</p></li>
+    </ol>
   </div>
 </section>
 
-<section id="quickstart" class="sec alt">
+<section id="quickstart" class="sec">
   <div class="wrap">
     <p class="eyebrow">Quickstart</p>
     <h2>From zero to a clicking bot in a minute.</h2>
@@ -220,7 +262,7 @@ boxbrowse stop</code></pre>
   </div>
 </section>
 
-<section id="works-with" class="sec">
+<section id="works-with" class="sec alt">
   <div class="wrap">
     <p class="eyebrow">Works with</p>
     <h2>Any bot, on any platform.</h2>
@@ -239,6 +281,39 @@ boxbrowse type 4 "hi" --enter</code></pre></article>
         <p>The repo ships a ready-to-use <code>SKILL.md</code> that teaches a Grok Bot, or any skills-aware agent, the loop, the rules and the hard stops. Drop it into your skills folder and your bot browses by text from the next task.</p>
       </div>
       <a class="btn" data-github-path="blob/main/SKILL.md" href="https://github.com/osimodev/boxbrowse/blob/main/SKILL.md">View SKILL.md</a>
+    </div>
+    <h3 class="mt">Fits into what you already run</h3>
+    <div class="chips">
+      <div class="chip"><b>Grok Bot</b><span>Skill</span><p>Drop in <code>SKILL.md</code> and go.</p></div>
+      <div class="chip"><b>Any MCP client</b><span>Protocol</span><p>Two tools over stdio.</p></div>
+      <div class="chip"><b>Any shell agent</b><span>CLI</span><p>If it can run a command, it can browse.</p></div>
+      <div class="chip"><b>HTTP and JSON</b><span>API</span><p>Localhost, bearer token.</p></div>
+      <div class="chip"><b>Chrome</b><span>Browser</span><p>Attach to a window over CDP.</p></div>
+      <div class="chip"><b>Chromium</b><span>Browser</span><p>Or Playwright's own headless build.</p></div>
+      <div class="chip"><b>Python</b><span>Library</span><p><code>boxbrowse.api.Browser</code> in macro scripts.</p></div>
+      <div class="chip"><b>Site packs</b><span>YAML</span><p>Etsy and Wikipedia samples included.</p></div>
+    </div>
+    <p class="fine">Listed because the interface supports them. We have not run formal compatibility tests with every client.</p>
+  </div>
+</section>
+
+<section id="use-cases" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Built for real work</p>
+    <h2>What it is already doing.</h2>
+    <p class="sub">boxbrowse came out of running shop bots on real marketplace work. These are real jobs with real timings. We have no customer quotes or user counts to show, and we will not make any up.</p>
+    <div class="grid use">
+      <article class="f"><span class="tag">Etsy shop bots</span><h3>Find a buyer, send the message</h3><p>An agent found a buyer on a marketplace and sent a message in <b>51 s</b> end to end, with no screenshots. On a logged-in seller dashboard the median page read took 7 ms and the median click 277 ms.</p></article>
+      <article class="f"><span class="tag">Royal Mail Click &amp; Drop</span><h3>A postage order in about 7 seconds</h3><p>A saved flow fills in a US label order in about 7 seconds in a dry run, then <b>stops before Apply postage</b>, because paying is a hard stop that needs a human yes.</p></article>
+      <article class="f"><span class="tag">Repeat admin jobs</span><h3>Habits become macros</h3><p>Do a job twice and <code>habits</code> spots it. <code>macro save</code> writes a flow file and a Python script, with typed values never stored, so the third run is one command.</p></article>
+      <article class="f"><span class="tag">Safe by default</span><h3>Tested without touching the web</h3><p>66 offline tests run against local fixtures: forms, iframes, shadow DOM, dialogs, file choosers, the HTTP API, MCP, macros and every hard stop.</p></article>
+    </div>
+    <div class="callout">
+      <div>
+        <h3>Built something with it?</h3>
+        <p>Testimonials on this page will be real ones or none. If boxbrowse saved you time, open an issue and tell us what you used it for.</p>
+      </div>
+      <a class="btn" data-github-path="issues/new" href="https://github.com/osimodev/boxbrowse/issues/new">Share what you built</a>
     </div>
   </div>
 </section>
@@ -263,12 +338,78 @@ boxbrowse type 4 "hi" --enter</code></pre></article>
   </div>
 </section>
 
-<section id="faq" class="sec">
+<section id="releases" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Releases and roadmap</p>
+    <h2>Release notes, in plain words.</h2>
+    <div class="cols">
+      <div class="card hl">
+        <p class="eyebrow small">Latest · v0.2.0 · 6 Dec 2026</p>
+        <h3>Learns repeated work</h3>
+        <ul class="v">
+          <li><code>habits</code> and <code>macro save</code> turn repeated sequences into a flow file and a Python script</li>
+          <li>Site packs and learned views that show only what you use, plus every hard-stop button</li>
+          <li><code>read --fields</code> reads named fields such as the order number</li>
+          <li>Built-in stopwatch: <code>timer start</code> and <code>timing report</code></li>
+          <li>Typed values are stored only as a length, never as text</li>
+        </ul>
+        <p class="fine"><a data-github-path="releases" href="https://github.com/osimodev/boxbrowse/releases">All releases on GitHub</a> · <a data-github-path="commits/main" href="https://github.com/osimodev/boxbrowse/commits/main">Commit history</a></p>
+      </div>
+      <div class="card">
+        <p class="eyebrow small">Roadmap · ideas, no dates</p>
+        <h3>What we want to do next</h3>
+        <ul class="road">
+          <li><b>nix.brain early preview.</b> A separate open repo, coming as an early release. We will post updates as it grows.</li>
+          <li><b>A PyPI package,</b> so plain <code>pipx install boxbrowse</code> works.</li>
+          <li><b>More site packs,</b> with generic labels only and no personal data.</li>
+          <li><b>A macOS CI run,</b> so "expected to work" can become "tested".</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="youtube" class="sec alt">
+  <div class="wrap">
+    <div class="yt-card">
+      <div class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><rect width="68" height="48" rx="12" fill="#ff0033"/><path d="M27 14l20 10-20 10z" fill="#fff"/></svg></div>
+      <div>
+        <p class="eyebrow">Community</p>
+        <h2>Watch Jimmy &amp; Joe on YouTube.</h2>
+        <p class="sub">The channel from the people who made boxbrowse: podcast episodes and stories with Jimmy and Joe. It is the best way to say thanks, and the one thing we ask for.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://www.youtube.com/@jnjaistudio" target="_blank" rel="noopener">Open the channel</a>
+          <a class="btn" data-github-path="issues" href="https://github.com/osimodev/boxbrowse/issues">Ask or report on GitHub</a>
+          <a class="btn" data-github-path="blob/main/CONTRIBUTING.md" href="https://github.com/osimodev/boxbrowse/blob/main/CONTRIBUTING.md">Contribute</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="about">
+      <img class="avatar" src="assets/osimodev.webp" width="96" height="96" alt="osimodev avatar: a steampunk unicorn head in a circle">
+      <div>
+        <p class="eyebrow">Who is behind it</p>
+        <h2>Made by osimodev.</h2>
+        <p class="sub">boxbrowse is built by OSIMO C (<a href="https://github.com/osimodev">osimodev</a>) with Grok, because our own shop bots were too slow when they browsed by screenshot. It is MIT licensed, with no paid edition, no tracking and nothing to sell you. It is an independent project, not an xAI or Grok product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sec alt">
   <div class="wrap narrow">
     <p class="eyebrow">FAQ</p>
     <h2>Questions people ask.</h2>
     <details><summary>Is it really free?</summary><p>Yes. boxbrowse is MIT licensed, with no paid tier, no account and no telemetry.</p></details>
     <details><summary>Is this an official Grok or xAI product?</summary><p>No. It is an independent open-source project built with Grok. The name Grok belongs to xAI.</p></details>
+    <details><summary>Does it phone home?</summary><p>No. There is no telemetry, no account and no update check. The only network traffic is to the pages you ask it to open.</p></details>
+    <details><summary>Is it on PyPI?</summary><p>Not yet. Install from GitHub with <code>pipx install git+https://github.com/osimodev/boxbrowse</code>. A PyPI release is on the roadmap.</p></details>
+    <details><summary>Does it run on Windows or macOS?</summary><p>Linux is tested. macOS should work but has not been through CI. Windows needs WSL2, because the daemon uses Unix sockets.</p></details>
+    <details><summary>How do I update it?</summary><p>Run <code>pipx upgrade boxbrowse</code>, or re-run the install command. Your learned habits, packs and flows stay in your state folder.</p></details>
     <details><summary>Which browsers does it drive?</summary><p>Chromium through Playwright: either its own headless browser, or any Chrome you start with a remote debugging port. Attach mode only opens and closes its own tabs.</p></details>
     <details><summary>What can't it read?</summary><p>Canvas and WebGL interfaces, captcha frames, icon-only buttons with no label, PDFs in the built-in viewer, and closed shadow roots. Snap marks them <code>needs-peek</code>, and <code>ocr</code> or <code>peek</code> cover them as a last resort.</p></details>
     <details><summary>Does it work on sites with bot protection?</summary><p>Some sites block fresh, unknown browser profiles. Attaching to a Chrome that you have already signed in to usually works. boxbrowse does not try to defeat captchas.</p></details>
@@ -295,9 +436,10 @@ boxbrowse type 4 "hi" --enter</code></pre></article>
   <div class="wrap">
     <div class="foot-top">
       <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>boxbrowse</a>
-      <nav aria-label="Footer"><a data-github href="https://github.com/osimodev/boxbrowse">GitHub</a><a data-github-path="issues" href="https://github.com/osimodev/boxbrowse/issues">Issues</a><a data-github-path="blob/main/CONTRIBUTING.md" href="https://github.com/osimodev/boxbrowse/blob/main/CONTRIBUTING.md">Contributing</a><a data-github-path="blob/main/LICENSE" href="https://github.com/osimodev/boxbrowse/blob/main/LICENSE">MIT licence</a></nav>
+      <nav aria-label="Footer"><a data-github href="https://github.com/osimodev/boxbrowse">GitHub</a><a href="https://www.youtube.com/@jnjaistudio" target="_blank" rel="noopener">YouTube</a><a data-github-path="releases" href="https://github.com/osimodev/boxbrowse/releases">Releases</a><a data-github-path="issues" href="https://github.com/osimodev/boxbrowse/issues">Issues</a><a data-github-path="blob/main/CONTRIBUTING.md" href="https://github.com/osimodev/boxbrowse/blob/main/CONTRIBUTING.md">Contributing</a><a data-github-path="blob/main/LICENSE" href="https://github.com/osimodev/boxbrowse/blob/main/LICENSE">MIT licence</a></nav>
     </div>
-    <p class="support">No tip jar, no coffee. Our doctor cut us off. If this saved you time, spend some of it watching a full episode of the <a href="https://www.youtube.com/@jnjaistudio">JnJ podcast</a>. ☕🚫🎧</p>
+    <p class="support">If you installed it and enjoyed it, don't buy us a coffee. All I ask is that you watch at least one of <a href="https://www.youtube.com/@jnjaistudio" target="_blank" rel="noopener">our YouTube videos</a> in full. ☕🚫▶️</p>
+    <div class="maker"><img src="assets/osimodev.webp" width="28" height="28" alt=""><span>Made by <a href="https://github.com/osimodev">osimodev</a></span></div>
     <p class="fine">© 2026 OSIMO C / Good Boy Media. MIT licensed. An independent project built with Grok. Not affiliated with, endorsed by or an official product of xAI or Grok. Other names are trademarks of their owners.</p>
   </div>
 </footer>
