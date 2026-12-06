@@ -1,9 +1,9 @@
 # boxbrowse: a text-mode browser for AI agents
 
 > An independent open-source project, built with Grok. Not an official xAI or Grok product.
-> Website: <https://osimodev.github.io/boxbrowse/> · There is no PyPI package yet, so install from GitHub (below).
+> Website: <https://osimodev.github.io/boxbrowse/> · Hub: <https://osimodev.github.io/> · There is no PyPI package yet, so install from GitHub (below).
 
-boxbrowse lets a bot use a real Chrome **without looking at it**. The page comes back as a short numbered list,
+boxbrowse is a text-mode browser for AI agents: a CLI headless-browser tool that lets a bot use a real Chrome **without looking at it**. The page comes back as a short numbered list,
 and the bot answers with commands:
 
 ```
