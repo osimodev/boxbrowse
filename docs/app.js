@@ -7,7 +7,7 @@ document.getElementById('theme').addEventListener('click',function(){
   try{localStorage.setItem('bb-theme',t);}catch(e){}
 });
 // GitHub link placeholder: set once, in one place
-var GITHUB='https://github.com/OWNER/boxbrowse';
+var GITHUB='https://github.com/osimodev/boxbrowse';
 document.querySelectorAll('[data-github]').forEach(function(a){a.href=GITHUB;});
 document.querySelectorAll('[data-github-path]').forEach(function(a){a.href=GITHUB+'/'+a.dataset.githubPath;});
 // copy buttons

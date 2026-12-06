@@ -4,7 +4,7 @@ Thanks for helping. boxbrowse is small on purpose: a text view of a web page, a 
 
 ## Setup
 ```bash
-git clone https://github.com/OWNER/boxbrowse && cd boxbrowse
+git clone https://github.com/osimodev/boxbrowse && cd boxbrowse
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e .
 playwright install chromium

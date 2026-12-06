@@ -20,8 +20,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/OWNER/boxbrowse"
-Issues = "https://github.com/OWNER/boxbrowse/issues"
+Homepage = "https://github.com/osimodev/boxbrowse"
+Issues = "https://github.com/osimodev/boxbrowse/issues"
 
 [project.scripts]
 boxbrowse = "boxbrowse.cli:main"
