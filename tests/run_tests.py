@@ -12,6 +12,16 @@ os.environ["BOXBROWSE_FLOWS"] = str(STATE / "flows")
 os.environ["BOXBROWSE_SITES"] = str(STATE / "sites")
 pass  # set BOXBROWSE_CHROME to use a specific Chrome; default is the Playwright Chromium
 os.environ.setdefault("BOXBROWSE_PROTECTED_DIRS", "/tmp/bb-protected")
+STATE.mkdir(parents=True, exist_ok=True)
+UPLOAD = STATE / "bb-upload.txt"
+UPLOAD.write_text("hi\n")
+if not os.environ.get("BOXBROWSE_CHROME"):
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as _p:
+            os.environ["BOXBROWSE_CHROME"] = _p.chromium.executable_path
+    except Exception:
+        pass
 sys.path.insert(0, str(ROOT))
 from boxbrowse.client import send
 from boxbrowse.core import parse_tokens
@@ -104,7 +114,7 @@ def _():
 @test("upload file + download saved")
 def _():
     ok(bb(f"open {FX}/form.html"))
-    t = ok(bb("upload 10 /tmp/bb-upload.txt")); assert "bb-upload.txt" in t, t
+    t = ok(bb(f"upload 10 {UPLOAD}")); assert "bb-upload.txt" in t, t
     ok(bb('click "Download sample"')); time.sleep(0.8)
     t = ok(bb("downloads")); assert "hello.txt" in t, t
     assert (STATE / "downloads" / "hello.txt").read_text() == "hello boxbrowse"
@@ -264,7 +274,7 @@ def _():
 
 @test("cov: file chooser behind a styled button", group="coverage")
 def _():
-    t = wopen(); assert "FILE bb-upload.txt" in ok(bb(f'upload {num(t, "Choose photo")} /tmp/bb-upload.txt'))
+    t = wopen(); assert "FILE bb-upload.txt" in ok(bb(f'upload {num(t, "Choose photo")} {UPLOAD}'))
 
 @test("cov: drag and drop", group="coverage")
 def _():
@@ -295,7 +305,10 @@ def _():
 @test("cov: canvas marked needs-peek; ocr reads it; peek saves PNG + logs usage", group="coverage")
 def _():
     t = ok(bb(f"open {FX}/canvas.html")); assert "[1] needs-peek: canvas" in t, t
-    assert "ORDER 4230" in ok(bb("ocr 1"))
+    if shutil.which("tesseract"):
+        assert "ORDER 4230" in ok(bb("ocr 1"))
+    else:
+        print("      (tesseract not installed: ocr check skipped)")
     r = bb("peek 1 --base64"); assert r["ok"] and r["data"]["base64"] and Path(r["data"]["path"]).stat().st_size < 200000, r
     r2 = bb("peek"); assert r2["ok"]
     u = json.loads((STATE / "usage.json").read_text())["__peeks__"]
