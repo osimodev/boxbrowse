@@ -23,6 +23,11 @@ ERROR: HARD STOP: target matches "Submit order" ... Re-run with --confirm only i
 A background daemon keeps the browser open, so each command returns in milliseconds (see Speed below).
 The CLI, a localhost HTTP/JSON API and an MCP (stdio) server all share one action schema.
 
+[![boxbrowse demo](docs/assets/demo.gif)](https://osimodev.github.io/boxbrowse/assets/demo.mp4)
+
+A 37-second real run against the public sample page in [`examples/demo.html`](examples/demo.html): open, a timed `read` (5 ms of command time), find, click, a learned macro, then a hard stop on **Buy now** (exit code 3). [Watch the 1080p video](https://osimodev.github.io/boxbrowse/assets/demo.mp4).
+
+
 ## Install
 
 ```bash

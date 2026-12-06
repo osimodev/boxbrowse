@@ -35,7 +35,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="boxbrowse home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>boxbrowse</a>
     <nav class="links" id="nav-links" aria-label="Sections">
-      <a href="#why">Why</a><a href="#features">Features</a><a href="#install">Install</a><a href="#use-cases">Use cases</a><a href="#safety">Safety</a><a href="#releases">Releases</a><a href="#faq">FAQ</a><a class="yt" href="https://www.youtube.com/@jnjaistudio" target="_blank" rel="noopener">YouTube</a><a class="hub-m" href="https://osimodev.github.io/">All projects (osimodev)</a>
+      <a href="#demo">Demo</a><a href="#why">Why</a><a href="#features">Features</a><a href="#install">Install</a><a href="#use-cases">Use cases</a><a href="#safety">Safety</a><a href="#releases">Releases</a><a href="#faq">FAQ</a><a class="yt" href="https://www.youtube.com/@jnjaistudio" target="_blank" rel="noopener">YouTube</a><a class="hub-m" href="https://osimodev.github.io/">All projects (osimodev)</a>
     </nav>
     <div class="nav-right">
       <a class="hub-link" href="https://osimodev.github.io/" title="All projects by osimodev"><img src="assets/osimodev.webp" width="22" height="22" alt=""><span>All projects</span></a>
@@ -55,6 +55,7 @@
       <p class="lead">boxbrowse turns any page in a real Chrome into a short numbered list. Your agent answers with <code>click 12</code>. No screenshots, no coordinate guessing, and a hard stop before it pays, deletes or sends.</p>
       <div class="cta">
         <a class="btn primary" href="#install">Install in one line</a>
+        <a class="btn" href="#demo">Watch the 37s demo</a>
         <a class="btn" href="#quickstart">See the quickstart</a>
       </div>
       <div class="install-line" data-copy="pipx install git+https://github.com/osimodev/boxbrowse">
@@ -72,6 +73,23 @@
       </div>
       <pre class="term-body" id="term-body" aria-live="off"></pre>
     </div>
+  </div>
+</section>
+
+<section class="demo-sec" id="demo">
+  <div class="wrap">
+    <p class="eyebrow">37-second demo</p>
+    <h2>A real run, not a mock-up.</h2>
+    <p class="sub">Recorded against the public sample page in <code>examples/demo.html</code> — no logins and no personal data. The agent opens the page, times a <code>read</code> (5 ms of command time), finds and clicks a link, learns a two-step tour as a macro, then is refused on <code>Buy now</code> with exit code 3.</p>
+    <div class="term demo-frame">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="demo-caption">boxbrowse · 1080p</span>
+        <a class="demo-mp4" href="assets/demo.mp4">Open the MP4</a>
+      </div>
+      <img class="demo-gif motion" src="assets/demo.gif" width="1280" height="720" alt="Terminal recording: boxbrowse opens a public sample page, reads it, finds and clicks a link, saves a macro, and hard-stops on Buy now with exit code 3.">
+      <img class="demo-gif still" src="assets/demo-poster.png" width="1280" height="720" alt="Title card: boxbrowse, a text browser for AI agents.">
+    </div>
+    <p class="fine">Prefer the sharper copy? <a href="assets/demo.mp4">Download or play the 1080p MP4</a> (about 37 seconds, 2.4 MB).</p>
   </div>
 </section>
 

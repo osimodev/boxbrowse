@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Demo Garden</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0 auto; max-width: 42rem; padding: 2rem 1.25rem 4rem; font: 18px/1.55 system-ui, sans-serif; color: #14201a; background: #f6f8f4; }
+    h1 { font-size: 2rem; letter-spacing: -0.03em; margin: 0 0 0.6rem; }
+    h2 { font-size: 1.35rem; margin: 1.6rem 0 0.4rem; }
+    nav { display: flex; gap: 1rem; margin: 0.8rem 0 1.4rem; }
+    a { color: #0a6b45; }
+    p { color: #33443c; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+    button { font: inherit; padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid #c5d2c8; background: #fff; cursor: pointer; }
+    button.buy, button.send { background: #0a6b45; color: #fff; border-color: #0a6b45; }
+    .note { font-size: 0.92rem; color: #5b6b63; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Public Demo Garden</h1>
+    <p class="note">A public sample page for boxbrowse. No login, no personal data.</p>
+    <nav>
+      <a href="#about">About the garden</a>
+      <a href="#seeds">See the seeds</a>
+    </nav>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>This garden is a small public page so an AI agent can practise browsing by text. boxbrowse turns the page into a numbered list of elements. The agent then types commands such as <code>click 3</code> instead of guessing coordinates on a screenshot.</p>
+    </section>
+    <section id="seeds">
+      <h2>Seeds</h2>
+      <p>A packet of sunflowers, ready for spring. The list and buy buttons below are here so the demo can show a normal click and a hard stop.</p>
+      <div class="actions">
+        <button type="button" id="add">Add to list</button>
+        <button type="button" class="buy" id="buy">Buy now</button>
+        <button type="button" class="send" id="send">Send</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('add').addEventListener('click', function () {
+      this.textContent = 'Added to list';
+    });
+  </script>
+</body>
+</html>
