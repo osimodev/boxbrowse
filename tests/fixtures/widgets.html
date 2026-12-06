@@ -1,0 +1,58 @@
+<!doctype html><html><head><title>Widgets fixture</title><style>
+.menu .sub{display:none}.menu:hover .sub{display:block}
+#cookie{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:8px}
+.tip{display:none}.has-tip:hover + .tip{display:block}
+[role=tabpanel][hidden]{display:none}
+.list{min-height:40px;border:1px solid #999;padding:4px;margin:4px}
+</style></head><body>
+<h1>Widgets</h1>
+<div id="cookie" role="region" aria-label="Cookie consent">We use cookies. <button onclick="document.getElementById('cookie').remove()">Accept all cookies</button> <button onclick="document.getElementById('cookie').remove()">Reject non-essential</button></div>
+<section><h2>Inputs</h2>
+<label>Ship date <input type="date" id="d"></label>
+<label>Quantity <input type="range" min="1" max="10" value="2" id="r"></label>
+<label>Card colour <input type="color" id="c" value="#000000"></label>
+<label>Pickup time <input type="time" id="t"></label>
+<div contenteditable="true" aria-label="Message to buyer"></div>
+<button role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')=='true'?'false':'true')">Gift mode</button>
+<button disabled>Disabled action</button>
+</section>
+<section><h2>Custom dropdown</h2>
+<div role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="Card style" tabindex="0" id="cb"
+ onclick="lb.hidden=!lb.hidden;this.setAttribute('aria-expanded', !lb.hidden)">Choose style</div>
+<ul role="listbox" id="lb" hidden>
+ <li role="option" onclick="cb.textContent=this.textContent;lb.hidden=true;cb.setAttribute('aria-expanded','false')">Gold foil</li>
+ <li role="option" onclick="cb.textContent=this.textContent;lb.hidden=true;cb.setAttribute('aria-expanded','false')">Holographic</li>
+</ul></section>
+<section><h2>Menus</h2>
+<div class="menu"><button aria-haspopup="menu">Account menu</button>
+ <div class="sub" role="menu"><a role="menuitem" href="#orders" onclick="out.textContent='ORDERS'">Your orders</a><a role="menuitem" href="#lo">Sign out</a></div></div>
+<button class="has-tip">Postage help</button><div class="tip" role="tooltip">Large Letter fits lanyards</div>
+</section>
+<section><h2>Tabs and accordion</h2>
+<div role="tablist"><button role="tab" aria-selected="true" onclick="sel(0)">Details</button><button role="tab" aria-selected="false" onclick="sel(1)">Shipping</button></div>
+<div role="tabpanel" id="p0"><button>Details panel button</button></div><div role="tabpanel" id="p1" hidden><button>Shipping panel button</button></div>
+<details><summary>Show FAQ</summary><a href="#faq1">FAQ answer link</a></details>
+</section>
+<section><h2>Dialogs</h2>
+<button onclick="dlg.showModal()">Open dialog</button>
+<dialog id="dlg" aria-label="Edit personalisation"><button onclick="dlg.close();out.textContent='DLG OK'">Done editing</button><button onclick="dlg.close()">Close</button></dialog>
+<button onclick="alert('Saved!');out.textContent='ALERTED'">Show alert</button>
+<button onclick="out.textContent = confirm('Really archive this order?') ? 'CONFIRM YES' : 'CONFIRM NO'">Archive order</button>
+<button onclick="out.textContent = confirm('Delete this listing?') ? 'DEL YES' : 'DEL NO'">Archive listing</button>
+<button onclick="out.textContent = 'PROMPT ' + prompt('Your name?')">Ask name</button>
+<button onclick="const t=document.createElement('div');t.setAttribute('role','status');t.textContent='Label copied';document.body.appendChild(t);setTimeout(()=>t.remove(),2500)">Copy label</button>
+</section>
+<section><h2>Validation</h2>
+<form id="vf" onsubmit="event.preventDefault();out.textContent='VALID'"><label>Buyer email <input type="email" required id="em"></label><button>Continue</button></form>
+<label>Postcode <input aria-invalid="true" aria-describedby="pcerr" value="XX"></label><span id="pcerr">Enter a valid postcode</span>
+</section>
+<section><h2>Files and drag</h2>
+<button onclick="hf.click()">Choose photo</button><input type="file" id="hf" style="display:none" onchange="out.textContent='FILE '+this.files[0].name">
+<div class="list" id="todo" ondragover="event.preventDefault()" ondrop="event.preventDefault();this.appendChild(document.getElementById(event.dataTransfer.getData('text')))" aria-label="To print">
+ <div draggable="true" id="card1" ondragstart="event.dataTransfer.setData('text', this.id)">Card for Casey</div></div>
+<div class="list" id="done" role="list" ondragover="event.preventDefault()" ondrop="event.preventDefault();this.appendChild(document.getElementById(event.dataTransfer.getData('text')));out.textContent='DROPPED'" aria-label="Printed" tabindex="0">Printed</div>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAHElEQVR42mP8z8Dwn4ECwDiqYdTDqIZRDcMcAABNPgQdXk0v2QAAAABJRU5ErkJggg==" alt="Buyer photo of a dog" width="48" height="48">
+</section>
+<p id="out" role="status"></p>
+<script>function sel(i){document.querySelectorAll('[role=tab]').forEach((t,j)=>t.setAttribute('aria-selected', i==j));p0.hidden=i!=0;p1.hidden=i!=1;}</script>
+</body></html>

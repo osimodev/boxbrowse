@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+venv/
+.venv/
+state/
+tests/state/
+tests/last_run*.txt
+*.log
+.DS_Store
+# runtime data that must never be committed
+usage.json
+sequences.jsonl
+timing.jsonl
+downloads/
+*.token

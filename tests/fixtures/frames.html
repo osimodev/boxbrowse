@@ -1,0 +1,4 @@
+<!doctype html><html><head><title>Frames fixture</title></head><body>
+<h1>Outer page</h1><button>Outer button</button>
+<iframe id="i1" srcdoc="<h2>Inner frame</h2><input placeholder='Card number'><button onclick=&quot;document.body.insertAdjacentHTML('beforeend','<p>INNER CLICKED</p>')&quot;>Inner button</button><iframe srcdoc='<button>Deep button</button>'></iframe>"></iframe>
+</body></html>

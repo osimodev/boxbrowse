@@ -1,0 +1,11 @@
+<!doctype html><html><head><title>Shadow fixture</title></head><body>
+<h1>Shadow DOM</h1>
+<my-widget></my-widget>
+<script>
+customElements.define('my-widget', class extends HTMLElement { constructor(){ super();
+ const r = this.attachShadow({mode:'open'});
+ r.innerHTML = `<label for=q>Shadow search</label><input id=q><button id=b>Shadow action</button><nested-w></nested-w><p id=o></p>`;
+ r.getElementById('b').onclick = () => r.getElementById('o').textContent = 'SHADOW ' + r.getElementById('q').value; }});
+customElements.define('nested-w', class extends HTMLElement { constructor(){ super();
+ this.attachShadow({mode:'open'}).innerHTML = '<button>Nested shadow button</button>'; }});
+</script></body></html>

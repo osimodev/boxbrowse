@@ -1,0 +1,17 @@
+<!doctype html><html><head><title>Labels fixture</title>
+<style>.row{display:flex;gap:8px}.ptr{cursor:pointer;display:inline-block;padding:4px}</style></head><body>
+<h1>Orders</h1>
+<div class="row"><span>Order A</span><button data-testid="edit-a">Edit</button></div>
+<div class="row"><span>Order B</span><button data-testid="edit-b">Edit</button></div>
+<div class="row"><span>Order C</span><button data-testid="edit-c" onclick="document.getElementById('o').textContent='EDIT C'">Edit</button></div>
+<button class="icon-btn"><svg width="16" height="16"><use href="#icon-trash"></use></svg></button>
+<button><span class="wt-icon-close"></span></button>
+<button aria-label="Open cart"><svg width="16" height="16"></svg></button>
+<button title="Settings"><svg width="16" height="16"></svg></button>
+<a href="/shop/home"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Shop logo" width="20" height="20"></a>
+<a href="/listing/12345/very-long-product-slug-here"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="20" height="20"></a>
+<div class="ptr" onclickx="1">Clickable card</div>
+<input name="tracking_code">
+<button style="width:20px;height:20px"></button>
+<p id="o" role="status"></p>
+</body></html>

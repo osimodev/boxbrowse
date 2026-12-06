@@ -1,0 +1,5 @@
+# Example flow. Run: boxbrowse run wikipedia-search term="Playing card"   (copy to your BOXBROWSE_FLOWS dir or pass the path)
+open https://en.wikipedia.org/wiki/Main_Page
+type "Search Wikipedia" "$term" --enter
+wait nav wiki/ --timeout 15000
+read --max 800

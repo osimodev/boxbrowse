@@ -1,0 +1,71 @@
+# Sample boxbrowse site pack for an Etsy seller's order screens (format: boxbrowse/sites.py).
+# Generic UI labels and field patterns only, no personal data. mode stays 'full' until you opt in (mode: auto).
+domain: etsy.com
+mode: full
+pin:
+- re:^\#\d{4,}$
+- Get postage labels
+- Cancel
+- Close
+- Message
+- Type your reply
+- Review
+- Back
+- Reply
+- Add a private note
+- Edit tracking
+- Label preset
+- Dispatch date
+- Package type
+- Package weight
+- Order actions
+- Search your orders
+hide:
+- 're:^unlabeled '
+- 're:^link to '
+- re:^icon
+- Site Customisation
+- Personalised Advertising
+- Skip to Content
+- Get Help
+- Minimise Shop manager
+- Update your settings
+fields:
+  order_number:
+    regex: 'Receipt #(\d+)'
+  buyer:
+    regex: Order from (.+)
+  ordered:
+    regex: Ordered (\d{2}:\d{2}, .+)
+  add_ons:
+    after: 'Add Ons:'
+  personalisation:
+    after: 'Personalization:'
+    until_blank: true
+    lines: 8
+  ship_to:
+    line: Delivery to
+    lines: 6
+  buyer_chose:
+    line: Selected by buyer
+    lines: 2
+    until_blank: false
+  tracking:
+    line: Tracking number
+    lines: 1
+  order_total:
+    line: Order total
+    lines: 1
+abstract:
+- re: ^Order from .+
+  to: Order from $name
+- re: ^Select this order from .+? on \$date.*
+  to: Select this order from $name on $date
+- re: ^(Track package) \S+
+  to: \1 $tracking
+pages:
+- match: /your/orders/*
+  pin:
+  - Message
+  - Print
+  - Get QR Code

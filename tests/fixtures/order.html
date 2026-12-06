@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Order fixture</title><style>#drawer{position:fixed;top:0;right:0;width:60%;height:100%;background:#fff;z-index:9;overflow:auto;border-left:1px solid #000}</style></head><body>
+<h1>Orders</h1><a href="orders.html">Back to orders</a><button>Settings</button>
+<div id="drawer"><h2>Order from Jane Example</h2>
+<div id="txt"></div>
+<button>Get postage labels</button> <button>Purchase</button>
+<textarea aria-label="Type your reply"></textarea>
+<button onclick="document.getElementById('sent').textContent='SENT'">Send</button>
+<button onclick="document.getElementById('sent').textContent='LABELLED'">Label done</button>
+<p id="sent" role="status"></p></div>
+<script>const id=new URLSearchParams(location.search).get('order_id');
+document.getElementById('txt').innerText=`#${id} via Etsy (Shop)
+Ordered 23:37, Fri, 04 Dec, 2026
+Delivery to
+
+Jane Example
+1 Example Street
+LONDON AB1 2CD
+United Kingdom
+07000 000000
+
+Selected by buyer
+Standard Delivery
+
+£5.99
+
+Add Ons: Mega Bundle
+Personalization: Alex & Sam
+second line of text
+
+1
+
+£29.48
+
+Receipt #${id}
+Order total
+£31.37
+Tracking number
+AB123456789GB`;</script></body></html>

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Run boxbrowse straight from a git checkout (no install). State goes to $BOXBROWSE_HOME (default ~/.boxbrowse).
+HERE="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m boxbrowse.cli "$@"

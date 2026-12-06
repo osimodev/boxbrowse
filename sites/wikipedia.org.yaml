@@ -1,0 +1,15 @@
+# Sample boxbrowse site pack: a cut-down "learned" view of Wikipedia articles.
+domain: wikipedia.org
+mode: full
+pin:
+- Search Wikipedia
+- Search
+- Read
+- Edit
+hide:
+- 're:^unlabeled '
+- 're:^link to '
+fields:
+  title:
+    line: From Wikipedia
+    lines: 1

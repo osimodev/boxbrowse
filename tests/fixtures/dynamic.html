@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>Dynamic fixture</title></head><body>
+<h1>Dynamic</h1>
+<button id="more" onclick="setTimeout(()=>{for(let i=1;i<=3;i++){const b=document.createElement('button');b.textContent='Item '+i;document.getElementById('list').appendChild(b);}},150)">Load more</button>
+<div id="list"></div>
+<button onclick="this.remove()">Dismiss banner</button>
+<button aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')=='true'?'false':'true')">Toggle menu</button>
+<script>setTimeout(()=>document.body.insertAdjacentHTML('beforeend','<p id=ready>Ready now</p>'),1200)</script>
+<a href="form.html">Go to form</a>
+<a href="frames.html" target="_blank">Open frames in new tab</a>
+</body></html>

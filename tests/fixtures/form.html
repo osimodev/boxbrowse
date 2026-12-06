@@ -1,0 +1,21 @@
+<!doctype html><html><head><title>Form fixture</title></head><body>
+<h1>Checkout form</h1>
+<form id="f" onsubmit="event.preventDefault(); document.getElementById('out').textContent='SUBMITTED '+new FormData(this).get('fullname')+' '+new FormData(this).get('size')+' '+(new FormData(this).get('gift')||'nogift');">
+ <label for="fullname">Full name</label> <input id="fullname" name="fullname">
+ <input name="email" placeholder="Email address">
+ <span>Phone</span><input name="phone_number">
+ <label>Size <select name="size"><option>Small</option><option>Medium</option><option>Large</option></select></label>
+ <label><input type="checkbox" name="gift" value="yes"> Gift wrap</label>
+ <label><input type="radio" name="ship" value="std"> Standard</label>
+ <label><input type="radio" name="ship" value="exp"> Express</label>
+ <textarea aria-label="Personalisation notes"></textarea>
+ <input type="password" name="pw" aria-label="Password">
+ <label>Photo <input type="file" id="photo"></label>
+ <button type="submit">Pay now</button>
+</form>
+<button onclick="document.getElementById('out').textContent='SAVED'">Save draft</button>
+<button onclick="document.getElementById('out').textContent='DELETED'">Delete listing</button>
+<a href="#logout" onclick="document.getElementById('out').textContent='LOGGEDOUT'">Log out</a>
+<div id="out" role="status"></div>
+<a download="hello.txt" href="data:text/plain,hello%20boxbrowse">Download sample</a>
+</body></html>
