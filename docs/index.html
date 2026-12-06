@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boxbrowse: browse by text, not screenshots</title>
+<meta name="description" content="A free, open-source text-mode browser for AI agents. Every element labelled, habits learned, hard stops on pay and send. CLI, HTTP API and MCP.">
+<meta property="og:title" content="boxbrowse: browse by text, not screenshots">
+<meta property="og:description" content="A free, open-source text-mode browser for AI agents. Fast, learns your habits, and refuses to pay or send without a yes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M8 10h16M8 16h10M8 22h13' stroke='%2345e0a5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){try{var t=localStorage.getItem('bb-theme');if(!t&&window.matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="boxbrowse home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>boxbrowse</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#why">Why</a><a href="#features">Features</a><a href="#install">Install</a><a href="#works-with">Works with</a><a href="#safety">Safety</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark and light theme" title="Toggle theme"><span aria-hidden="true">◐</span></button>
+      <a class="btn small" data-github href="https://github.com/OWNER/boxbrowse">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Free and open source · MIT</p>
+      <h1>Let your bot use the web <span class="grad">without looking at it.</span></h1>
+      <p class="lead">boxbrowse turns any page in a real Chrome into a short numbered list. Your agent answers with <code>click 12</code>. No screenshots, no coordinate guessing, and a hard stop before it pays, deletes or sends.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install in one line</a>
+        <a class="btn" href="#quickstart">See the quickstart</a>
+      </div>
+      <div class="install-line" data-copy="pipx install boxbrowse">
+        <span class="prompt">$</span><code>pipx install boxbrowse</code><button type="button" class="copy" aria-label="Copy install command">Copy</button>
+      </div>
+      <p class="fine">Linux and macOS with Python 3.9+. An independent project built with Grok. Not an official xAI or Grok product.</p>
+    </div>
+    <div class="term" id="term" aria-label="Animated terminal demo of boxbrowse">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="tabs" role="tablist" aria-label="Demo">
+          <button role="tab" aria-selected="true" data-demo="0">snap + click</button>
+          <button role="tab" aria-selected="false" data-demo="1">learned view</button>
+          <button role="tab" aria-selected="false" data-demo="2">hard stop</button>
+        </div>
+      </div>
+      <pre class="term-body" id="term-body" aria-live="off"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Key numbers">
+  <div class="wrap strip-in">
+    <div><b>~8 ms</b><span>to read a page's text</span></div>
+    <div><b>~100×</b><span>smaller than a screenshot</span></div>
+    <div><b>51 s</b><span>a real buyer message, no screenshots</span></div>
+    <div><b>3 ways</b><span>CLI, HTTP API, MCP</span></div>
+    <div><b>0</b><span>telemetry</span></div>
+  </div>
+</section>
+
+<section id="why" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Why</p>
+    <h2>Screenshots make bots slow, costly and clumsy.</h2>
+    <p class="sub">A screenshot loop captures a picture, sends roughly half a megabyte to a vision model, then waits for a guess at where to click. boxbrowse hands the model the page as text and exact targets.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>The screenshot loop</h3>
+        <ul class="x"><li>Capture, upload ~0.5 MB image, wait for the model</li><li>Click by pixel coordinates, miss, retry</li><li>Every step costs vision tokens</li><li>Small buttons and pop-ups get misread</li></ul>
+      </div>
+      <div class="card hl">
+        <h3>The boxbrowse loop</h3>
+        <ul class="v"><li>The page comes back as ~5 KB of numbered text</li><li>Click by number or label: <code>click "@Reply"</code></li><li>Each action returns a diff of what changed</li><li>Elements you use most are starred and listed first</li></ul>
+      </div>
+    </div>
+
+    <h3 class="mt">Measured, not promised</h3>
+    <div class="bars" role="img" aria-label="Bar chart of boxbrowse command times in milliseconds">
+      <div class="bar"><span>read page text</span><i style="--w:1%"></i><em>8 ms</em></div>
+      <div class="bar"><span>CLI round trip</span><i style="--w:2.5%"></i><em>49 ms</em></div>
+      <div class="bar"><span>type into a field</span><i style="--w:8.5%"></i><em>170 ms</em></div>
+      <div class="bar"><span>snap a 1,500-element page</span><i style="--w:9%"></i><em>176 ms</em></div>
+      <div class="bar"><span>click, including the diff</span><i style="--w:27%"></i><em>533 ms</em></div>
+      <div class="bar muted"><span>full-page screenshot</span><i style="--w:100%;--c:var(--warn)"></i><em>~2,000 ms</em></div>
+    </div>
+    <p class="fine">Reference machine: 8 vCPU, 16 GB, no GPU, headless Chrome 157, a daemon holding the browser open. Bars share one scale, so the screenshot bar is the full width. On a live logged-in seller dashboard the median read was 7 ms and the median click 277 ms.</p>
+
+    <div class="story">
+      <div class="story-num">51 s</div>
+      <div>
+        <h3>A real buyer message, found and sent in 51 seconds</h3>
+        <p>An agent was asked to find a buyer on a marketplace and send them a message. It took 51 seconds from its first command, with no screenshots. About 10 of those seconds were two searches the site ignored and a pointless click. On the learned path, the browser work is about 3 to 4 seconds. Once that route is saved as a macro, the next one is a single command.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps, and it gets faster every time.</h2>
+    <ol class="steps">
+      <li><span>01</span><h3>It sees text</h3><p>A small daemon keeps a real Chrome open. <code>snap</code> lists every button, field, link and dialog as <code>[12] button "Reply"</code>. Dialogs, drawers, iframes and shadow DOM included.</p></li>
+      <li><span>02</span><h3>It acts by number</h3><p>Your bot sends <code>click 12</code> or <code>type 4 "hello"</code>. It gets back a diff: what changed, what appeared, what went away.</p></li>
+      <li><span>03</span><h3>It learns your habits</h3><p>Repeated sequences are spotted, starred and offered as macros: a text flow and a Python script, with typed values never stored.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="features" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Everything a bot needs to run a browser, and nothing that needs eyes.</h2>
+    <div class="grid">
+      <article class="f"><h3>Every element labelled</h3><p>Role, label and state for each control. Full page coverage, so bots rarely need to look.</p></article>
+      <article class="f"><h3>Usage learning ★</h3><p>Frequently used buttons rise to the top. <code>click "@label"</code> hits your usual element with no snap.</p></article>
+      <article class="f"><h3>Habits and macros</h3><p><code>habits</code> finds repeats. <code>macro save</code> writes a flow file and a Python script with variables.</p></article>
+      <article class="f"><h3>Site packs and learned views</h3><p>A YAML pack pins and hides elements and names fields. A learned view shows only what you use, plus every hard-stop button.</p></article>
+      <article class="f"><h3>Built-in stopwatch</h3><p>Every command is timed. <code>timer start</code> and <code>timing report</code> give per-step milliseconds, gaps and the slowest steps.</p></article>
+      <article class="f"><h3>Hard stops</h3><p>Pay, purchase, delete, send, log out and similar words are refused with exit code 3 unless you pass <code>--confirm</code>.</p></article>
+      <article class="f"><h3>Attach to your own window</h3><p>Launch a private headless browser, or attach to a Chrome you already logged in to over CDP. It only touches its own tabs.</p></article>
+      <article class="f"><h3>Open panels handled</h3><p>While a modal is open, snap lists only the modal. <code>read</code> targets the open drawer automatically.</p></article>
+      <article class="f"><h3>Files, hidden inputs, downloads</h3><p><code>upload</code> reaches file inputs behind styled buttons. Downloads land in a folder you choose.</p></article>
+      <article class="f"><h3>Eyes as a last resort</h3><p><code>ocr</code>, <code>describe-image</code> and <code>peek</code> exist for canvas and captchas, and every use is logged so coverage improves.</p></article>
+      <article class="f"><h3>CLI, HTTP and MCP</h3><p>One action schema, three front doors. A localhost API with a token, and an MCP server over stdio.</p></article>
+      <article class="f"><h3>Private by design</h3><p>No telemetry. Sockets and tokens are user-only. Typed text never goes into logs.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">At a glance</p>
+    <h2>Screenshots, raw HTML, or boxbrowse.</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Screenshot + vision</th><th>Raw HTML</th><th class="us">boxbrowse</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What the bot receives</th><td>~0.5 MB picture</td><td>100 KB+ of markup</td><td class="us">~5 KB numbered list</td></tr>
+        <tr><th scope="row">How it points</th><td>Pixel coordinates</td><td>CSS selectors it must invent</td><td class="us">A number or a label</td></tr>
+        <tr><th scope="row">Learns repeat work</th><td>No</td><td>No</td><td class="us">Habits, macros, site packs</td></tr>
+        <tr><th scope="row">Stops before paying or sending</th><td>Up to the model</td><td>Up to the model</td><td class="us">Built in, exit code 3</td></tr>
+        <tr><th scope="row">Cost per step</th><td>Vision tokens</td><td>Lots of text tokens</td><td class="us">A few hundred tokens</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">Other open projects take a similar text-first approach to browsing for agents, such as TextWeb and Mantis. boxbrowse's focus is on repeat jobs: learning habits, saving them as scripts, timing them and keeping a hard stop on irreversible buttons.</p>
+  </div>
+</section>
+
+<section id="install" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h2>One command, then point it at a Chrome.</h2>
+    <div class="install-tabs" data-tabs>
+      <div class="tabbar" role="tablist" aria-label="Install method">
+        <button role="tab" aria-selected="true" data-tab="pipx">pipx</button>
+        <button role="tab" aria-selected="false" data-tab="pip">pip</button>
+        <button role="tab" aria-selected="false" data-tab="src">from source</button>
+      </div>
+      <div class="tabpane" data-pane="pipx"><pre data-copy="pipx install boxbrowse&#10;playwright install chromium"><code><span class="c"># installs the CLI in its own environment</span>
+pipx install boxbrowse
+playwright install chromium   <span class="c"># or: export BOXBROWSE_CHROME=/path/to/chrome</span></code></pre><button class="copy" type="button">Copy</button></div>
+      <div class="tabpane" data-pane="pip" hidden><pre data-copy="python3 -m venv .venv &amp;&amp; . .venv/bin/activate&#10;pip install boxbrowse&#10;playwright install chromium"><code>python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install boxbrowse
+playwright install chromium</code></pre><button class="copy" type="button">Copy</button></div>
+      <div class="tabpane" data-pane="src" hidden><pre data-copy="git clone https://github.com/OWNER/boxbrowse&#10;cd boxbrowse &amp;&amp; pip install -e .&#10;python tests/run_tests.py"><code>git clone https://github.com/OWNER/boxbrowse
+cd boxbrowse &amp;&amp; pip install -e .
+python tests/run_tests.py   <span class="c"># offline tests, local fixtures only</span></code></pre><button class="copy" type="button">Copy</button></div>
+    </div>
+    <p class="fine">Needs Python 3.9 or newer. It depends only on Playwright and PyYAML. Configuration is env vars and flags, with state in <code>~/.boxbrowse</code> by default.</p>
+  </div>
+</section>
+
+<section id="quickstart" class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">Quickstart</p>
+    <h2>From zero to a clicking bot in a minute.</h2>
+    <div class="qs">
+      <div>
+        <ol class="qs-list">
+          <li><b>Start a browser.</b> A private headless one, or attach to your own logged-in Chrome.</li>
+          <li><b>Open a page.</b> You get a numbered list straight away.</li>
+          <li><b>Act by number or label.</b> Read the diff. Old numbers keep working.</li>
+          <li><b>Repeat a job twice,</b> then run <code>habits</code> and save it as a macro.</li>
+          <li><b>Time it</b> with <code>timer start</code> and <code>timing report</code>.</li>
+        </ol>
+      </div>
+      <pre class="code" data-copy="boxbrowse start --launch --user-data-dir ~/bb-profile&#10;boxbrowse open https://example.com&#10;boxbrowse click &quot;@Learn more&quot;&#10;boxbrowse read --max 500&#10;boxbrowse habits&#10;boxbrowse macro save my-flow --from-habit 1&#10;boxbrowse run my-flow&#10;boxbrowse stop"><code><span class="c"># 1. start your own headless browser</span>
+boxbrowse start --launch --user-data-dir ~/bb-profile
+<span class="c"># ...or attach to a Chrome you started with --remote-debugging-port</span>
+boxbrowse --session mine start --cdp http://127.0.0.1:9222
+
+<span class="c"># 2. open, act, read</span>
+boxbrowse open https://example.com
+boxbrowse click "@Learn more"
+boxbrowse read --max 500
+
+<span class="c"># 3. turn repeats into a macro, replay it</span>
+boxbrowse habits
+boxbrowse macro save my-flow --from-habit 1
+boxbrowse run my-flow term="Playing card"
+
+<span class="c"># 4. time a job</span>
+boxbrowse timer start order-1
+boxbrowse timer stop &amp;&amp; boxbrowse timing report order-1
+boxbrowse stop</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="works-with" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Works with</p>
+    <h2>Any bot, on any platform.</h2>
+    <p class="sub">One action schema, three ways in. Pick whichever your agent speaks.</p>
+    <div class="grid three">
+      <article class="f"><h3>Command line</h3><p>Any agent that can run a shell command can browse. Exit code 3 means a hard stop.</p><pre class="mini"><code>boxbrowse click 12
+boxbrowse type 4 "hi" --enter</code></pre></article>
+      <article class="f"><h3>HTTP API</h3><p>Localhost only, with a bearer token saved to a user-only file.</p><pre class="mini"><code>POST /v1/action
+{"cmd":"click","args":["12"]}</code></pre></article>
+      <article class="f"><h3>MCP server</h3><p>Two tools, <code>browse</code> and <code>browse_action</code>, over stdio for any MCP client.</p><pre class="mini"><code>BOXBROWSE_SESSION=mine \
+  boxbrowse-mcp</code></pre></article>
+    </div>
+    <div class="callout">
+      <div>
+        <h3>Grok Bot skill included</h3>
+        <p>The repo ships a ready-to-use <code>SKILL.md</code> that teaches a Grok Bot, or any skills-aware agent, the loop, the rules and the hard stops. Drop it into your skills folder and your bot browses by text from the next task.</p>
+      </div>
+      <a class="btn" data-github-path="blob/main/SKILL.md" href="https://github.com/OWNER/boxbrowse/blob/main/SKILL.md">View SKILL.md</a>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">Safety</p>
+    <h2>A bot that can click anything needs something that says no.</h2>
+    <div class="safety">
+      <div class="stop-list" aria-label="Words that trigger a hard stop">
+        <span>pay</span><span>purchase</span><span>buy</span><span>checkout</span><span>place order</span><span>refund</span><span>delete</span><span>cancel order</span><span>log out</span><span>send</span><span>publish</span>
+      </div>
+      <ul class="ticks">
+        <li><b>Hard stops.</b> Clicks, typing, selects, checks, Enter-to-submit and accepting a confirm box are refused when the element matches a stop word. Edit <code>hardstop.txt</code> to change the list.</li>
+        <li><b>Confirm is explicit.</b> <code>--confirm</code> is for one step your owner approved. Macros never write it, and <code>run</code> warns if you add it.</li>
+        <li><b>Hard-stop buttons are never hidden</b> in a learned view, so a bot can always see them.</li>
+        <li><b>Protected profiles.</b> <code>BOXBROWSE_PROTECTED_DIRS</code> stops <code>start --launch</code> using someone else's live Chrome profile.</li>
+        <li><b>Captchas and bot checks</b> are flagged for a human, never solved or bypassed.</li>
+        <li><b>Local only.</b> Unix sockets and tokens are mode 600, HTTP binds to 127.0.0.1, and there is no telemetry. <code>eval</code> is a power tool and is not guarded.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions people ask.</h2>
+    <details><summary>Is it really free?</summary><p>Yes. boxbrowse is MIT licensed, with no paid tier, no account and no telemetry.</p></details>
+    <details><summary>Is this an official Grok or xAI product?</summary><p>No. It is an independent open-source project built with Grok. The name Grok belongs to xAI.</p></details>
+    <details><summary>Which browsers does it drive?</summary><p>Chromium through Playwright: either its own headless browser, or any Chrome you start with a remote debugging port. Attach mode only opens and closes its own tabs.</p></details>
+    <details><summary>What can't it read?</summary><p>Canvas and WebGL interfaces, captcha frames, icon-only buttons with no label, PDFs in the built-in viewer, and closed shadow roots. Snap marks them <code>needs-peek</code>, and <code>ocr</code> or <code>peek</code> cover them as a last resort.</p></details>
+    <details><summary>Does it work on sites with bot protection?</summary><p>Some sites block fresh, unknown browser profiles. Attaching to a Chrome that you have already signed in to usually works. boxbrowse does not try to defeat captchas.</p></details>
+    <details><summary>What does it learn, and where is it stored?</summary><p>It counts which elements you click and which sequences you repeat, in plain JSON files in your state folder. Typed values are never stored, only their length, and digits and dates in sequences become variables.</p></details>
+    <details><summary>Can I stop it paying for things?</summary><p>That is the default. Pay, purchase, buy, checkout and similar buttons are refused until you pass <code>--confirm</code> on that exact step.</p></details>
+    <details><summary>How do I use it from my own agent?</summary><p>Run shell commands, call the localhost HTTP API with the bearer token, or add the MCP server. All three share one schema.</p></details>
+    <details><summary>How do I contribute?</summary><p>Read CONTRIBUTING.md in the repo. Add a fixture and a test for every change. Please keep real names, order numbers and cookies out of anything you commit.</p></details>
+  </div>
+</section>
+
+<section class="sec final">
+  <div class="wrap center">
+    <h2>Give your bot back its time.</h2>
+    <p class="sub">Install it, point it at a page, and watch the numbers.</p>
+    <div class="cta center-cta">
+      <a class="btn primary" href="#install">Install boxbrowse</a>
+      <a class="btn" data-github href="https://github.com/OWNER/boxbrowse">Star it on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>boxbrowse</a>
+      <nav aria-label="Footer"><a data-github href="https://github.com/OWNER/boxbrowse">GitHub</a><a data-github-path="issues" href="https://github.com/OWNER/boxbrowse/issues">Issues</a><a data-github-path="blob/main/CONTRIBUTING.md" href="https://github.com/OWNER/boxbrowse/blob/main/CONTRIBUTING.md">Contributing</a><a data-github-path="blob/main/LICENSE" href="https://github.com/OWNER/boxbrowse/blob/main/LICENSE">MIT licence</a></nav>
+    </div>
+    <p class="support">No tip jar, no coffee. Our doctor cut us off. If this saved you time, spend some of it watching a full episode of the <a href="https://www.youtube.com/@jnjaistudio">JnJ podcast</a>. ☕🚫🎧</p>
+    <p class="fine">© 2026 OSIMO C / Good Boy Media. MIT licensed. An independent project built with Grok. Not affiliated with, endorsed by or an official product of xAI or Grok. Other names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
