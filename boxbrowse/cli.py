@@ -68,7 +68,14 @@ def main(argv=None):
         # run a flow (file path, or NAME in the flows dir) client-side so each step prints as it goes; stops at first failure.
         # extra name=value args fill $vars in the flow.
         from .habits import load_flow, parse_vars
-        vs, rest = parse_vars(argv[2:])
+        rest_args, until = [], None
+        it = iter(argv[2:])
+        for t in it:                                   # --until TEXT: dry-run, stop BEFORE the first step containing TEXT
+            if t == "--until":
+                until = next(it, None)
+            else:
+                rest_args.append(t)
+        vs, rest = parse_vars(rest_args)
         extra = parse_tokens(rest or ["x"])["opts"]
         try:
             acts, warns = load_flow(argv[1], vs)
@@ -82,25 +89,87 @@ def main(argv=None):
         for act in acts:
             act["opts"].update(extra)
             ln = " ".join([act["cmd"]] + [shlex.quote(x) for x in act["args"]])
-            r = send(act, session)
+            if until and until.lower() in ln.lower():
+                print(f"(dry-run: stopped BEFORE the step: {ln})")
+                break
+            r = guarded_send(act, session)
             if as_json:
                 print(json.dumps(r, default=str))
             else:
                 print(f"$ {ln}  ({r.get('ms')} ms)\n{r.get('text') or 'ERROR: ' + r.get('error', '')}\n")
             if not r.get("ok"):
-                rc = 3 if r.get("hardstop") else 1
+                rc = 5 if r.get("sendguard") else (3 if r.get("hardstop") else 1)
                 if not act["opts"].get("keep_going"):
                     break
         return rc
     act = parse_tokens(argv)
-    r = send(act, session)
+    r = guarded_send(act, session)
     if as_json:
         print(json.dumps(r, default=str))
     else:
         print(r.get("text") if r.get("ok") else "ERROR: " + r.get("error", ""))
         if r.get("ok") and act["cmd"] not in ("open", "snap", "tabs", "read", "find", "top", "help", "status", "eval", "downloads", "close") and False:
             pass
-    return 0 if r.get("ok") else (3 if r.get("hardstop") else 1)
+    return 0 if r.get("ok") else (5 if r.get("sendguard") else (3 if r.get("hardstop") else 1))
+
+# ---------- sendguard: every confirmed "Send" click that has a draft in a compose box is checked and ledgered; see boxbrowse/sendguard.py ----------
+def guarded_send(act, session):
+    """Drop-in for send(): same return value. Adds the job claim / send ledger / pre-send thread check around a 'click <Send> --confirm'
+    that has a draft in the compose box, and records uploads (file hashes). Internal errors fail open (warning); only a deliberate block stops a send."""
+    try:
+        from . import sendguard as sg
+    except Exception as e:                                       # never let a guard import problem break normal work
+        print(f"SENDGUARD internal error (not blocking): {e}", file=sys.stderr)
+        return send(act, session)
+    opts = act.get("opts", {})
+    cmd = act.get("cmd")
+    try:
+        cfg = sg.load_config()
+        if not cfg.get("enabled", True):
+            return send(act, session)
+        if cmd == "click" and opts.get("confirm"):
+            ref = " ".join(str(a) for a in act.get("args", []))
+            ev = lambda js: _sg_eval(js, session)
+            info0 = ev(sg.info_js(ref, thread=False, cfg=cfg))
+            if sg.is_send_target(info0, cfg):
+                ctx = sg.Ctx(opts.get("job"), opts.get("run"), opts.get("step"), opts.get("allow_repeat"), session=session, source="cli")
+                act["opts"] = dict(opts, sg_checked=True)         # tell a (restarted) daemon the guard already ran
+                sent = {}
+                def _do():
+                    sent["res"] = send(act, session)
+                    return sent["res"]
+                try:
+                    return sg.guard_send(ctx, ref, ev, _do, lambda r: bool(r.get("ok")), info0=info0)
+                except sg.Block as b:
+                    return {"ok": False, "sendguard": True, "code": b.code, "error": f"SENDGUARD BLOCKED ({b.code}): {b.msg}", "cmd": "click", "ms": 0}
+    except SystemExit:
+        raise
+    except Exception as e:
+        if "sent" in locals() and sent.get("res") is not None:      # the click already happened: never send it a second time
+            print(f"SENDGUARD internal error after the click (not re-sending): {type(e).__name__}: {e}", file=sys.stderr)
+            return sent["res"]
+        try:
+            sg.log_error(f"guarded_send failed open: {type(e).__name__}: {e}")
+        except Exception:
+            pass
+        print(f"SENDGUARD internal error (not blocking): {type(e).__name__}: {e}", file=sys.stderr)
+        if act.get("opts", {}).get("sg_checked"):
+            act["opts"] = {k: v for k, v in act["opts"].items() if k != "sg_checked"}
+    r = send(act, session)
+    if cmd == "upload" and r.get("ok") and len(act.get("args", [])) > 1:
+        try:
+            from . import sendguard as sg
+            for f in act["args"][1:]:
+                sg.note_attach(session, opts.get("job") or sg.job_from_url(r.get("url")), str(f).strip().strip("\"'"))
+        except Exception:
+            pass
+    return r
+
+def _sg_eval(js, session):
+    r = send({"cmd": "eval", "args": [js], "opts": {}}, session)
+    if not r.get("ok"):
+        raise RuntimeError("eval failed: " + str(r.get("error"))[:200])
+    return (r.get("data") or {}).get("result")
 
 if __name__ == "__main__":
     sys.exit(main())

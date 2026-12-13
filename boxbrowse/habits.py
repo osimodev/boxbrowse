@@ -285,15 +285,50 @@ def parse_vars(tokens):
             rest.append(t)
     return vs, rest
 
+IF_RX = re.compile(r"#\s*if\s+\$?([A-Za-z_]\w*)\s*$", re.I)
+ENDIF_RX = re.compile(r"#\s*endif\s*$", re.I)
+
 def load_flow(name, vars=None):
-    """Return (actions, warnings). Raises ValueError on missing vars."""
+    """Return (actions, warnings). Raises ValueError on missing vars.
+
+    `# default NAME=VALUE` sets a default. `# if $NAME` ... `# endif` skips the
+    block when NAME is missing or empty (used so an optional image= path is skipped).
+    When `image` is a non-empty path, `image_name` is set to its basename unless already given.
+    """
     from .core import parse_tokens
-    vars = vars or {}
+    vars = dict(vars or {})
     path = resolve_flow(name)
     acts, warns, missing = [], [], []
-    for ln_no, ln in enumerate(path.read_text().splitlines(), 1):
-        ln = ln.strip()
-        if not ln or ln.startswith("#"):
+    lines = path.read_text().splitlines()
+    for ln in lines:                      # "# default NAME=VALUE" header lines give optional variables a default
+        m = re.match(r"#\s*default\s+([A-Za-z_]\w*)=(.*)$", ln.strip())
+        if m and m.group(1) not in vars:
+            vars[m.group(1)] = m.group(2).strip()
+    # An optional file argument may arrive as image="" / image='' (literal quote characters kept by the caller)
+    # or as none/null. Treat those, and whitespace, as "no image" so an optional block (# if $image ... # endif) is skipped.
+    if "image" in vars:
+        _img = str(vars.get("image") or "").strip()
+        if len(_img) >= 2 and _img[0] == _img[-1] and _img[0] in "\"'`":
+            _img = _img[1:-1].strip()
+        if _img.lower() in ("none", "null"):
+            _img = ""
+        vars["image"] = _img
+    if str(vars.get("image") or "").strip() and "image_name" not in vars:
+        vars["image_name"] = Path(vars["image"]).name
+    skip = 0
+    for ln_no, ln in enumerate(lines, 1):
+        raw = ln.strip()
+        mif = IF_RX.match(raw)
+        if mif:
+            if skip or not str(vars.get(mif.group(1), "")).strip():
+                skip += 1
+            continue
+        if ENDIF_RX.match(raw):
+            if skip:
+                skip -= 1
+            continue
+        ln = raw
+        if skip or not ln or ln.startswith("#"):
             continue
         toks = shlex.split(ln)
         out = []

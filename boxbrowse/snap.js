@@ -195,7 +195,7 @@
         const name = nameOf(el, role);
         if (!peek && (name.startsWith('unlabeled') || name.startsWith('link to')) && el.querySelector && el.querySelector('img,svg,canvas,picture,[style*="background-image"]'))
           peek = 'image-only ' + role + ' (no text label)';
-        items.push({modal: inModal(el), id, role, name, peek, state: stateOf(el, role), key: keyAttrs(el), ctx: ctxOf(el, name),
+        items.push({modal: inModal(el) || (!!modalEl && role === 'option'), id, role, name, peek, state: stateOf(el, role), key: keyAttrs(el), ctx: ctxOf(el, name),
           inView: r.bottom > 0 && r.top < vh, isNew: !had || !sameDoc});
         // do not descend into native controls; do descend into containers with role (e.g. listbox)
         if (['A','BUTTON','INPUT','SELECT','TEXTAREA'].includes(tag)) { if (el.shadowRoot) walk(el.shadowRoot); continue; }

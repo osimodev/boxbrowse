@@ -375,9 +375,20 @@ class Session:
             out.append("(no visible element changes)")
         return "\n".join(out)
 
-    def _item(self, ref):
-        """Resolve N, @learned-label or "visible text" to (item, locator)."""
+    def _item(self, ref, _retry=True):
+        """Resolve N, @learned-label or "visible text" to (item, locator). A name/@label that resolves to an element
+        the page has since re-rendered (stale data-bb stamp) is re-walked once instead of timing out."""
         ref = str(ref)
+        if _retry and not re.fullmatch(r"\d+", ref):
+            it, loc = self._item(ref, _retry=False)
+            try:
+                gone = it.get("id") is not None and loc.count() == 0
+            except Exception:
+                gone = False
+            if gone:
+                self._walk("snap")
+                return self._item(ref, _retry=False)
+            return it, loc
         if re.fullmatch(r"\d+", ref):
             n = int(ref)
             if n not in self.items or n not in self.id_map:
@@ -458,7 +469,11 @@ class Session:
         try:
             if not fn:
                 raise ActionError(f"unknown command {cmd!r}; try `help`")
-            out = fn(args, opts)
+            if cmd == "click" and opts.get("confirm") and not opts.get("sg_checked"):
+                from . import sendguard          # duplicate-send guard for HTTP/MCP callers (cli.py already ran it for CLI callers)
+                out = sendguard.server_click(self, args, opts, fn)
+            else:
+                out = fn(args, opts)
             if isinstance(out, tuple):
                 res["text"], res["data"] = out
             else:
@@ -515,7 +530,7 @@ class Session:
     def cmd_help(self, a, o):
         return ("commands: open URL | snap [--all] | click N|@label|\"text\" | type N \"text\" [--enter] [--append] | "
                 "select N \"option\" | check N [--off] | press KEY | hover N | scroll [down|up|top|bottom|N] | "
-                "wait text|sel|nav|idle|gone X [--timeout MS] | read [--max N] | find \"text\" | top | tabs | tab N | "
+                "wait text|sel|nav|idle|gone|ms X [--timeout MS] | read [--max N] | find \"text\" | top | tabs | tab N | "
                 "newtab [URL] | back | forward | reload | shot [path] [--full] | eval JS | upload N path | downloads | "
                 "status | run FILE|NAME [var=value ...] | timer start LABEL|stop | timing report [LABEL] | habits [site] | "
                 "macro save NAME --from-habit N | pack init DOMAIN | read --fields | snap --mode full|learned|auto | close | dialog accept|dismiss [text] | events | drag N M | frames | describe-image N | "
@@ -661,7 +676,7 @@ class Session:
 
     def cmd_wait(self, a, o):
         if not a:
-            raise ActionError("usage: wait text|sel|nav|idle|gone X [--timeout MS]")
+            raise ActionError("usage: wait text|sel|nav|idle|gone|ms X [--timeout MS]")
         kind, arg = a[0], " ".join(a[1:])
         to = int(o.get("timeout", 10000))
         t0 = time.time()
@@ -678,6 +693,8 @@ class Session:
                 self.page.wait_for_event("framenavigated", timeout=to)
         elif kind == "idle":
             self.page.wait_for_load_state("networkidle", timeout=to)
+        elif kind in ("ms", "sleep"):
+            time.sleep(min(max(int(arg or 0), 0), 10000) / 1000)
         else:
             raise ActionError(f"unknown wait kind {kind}")
         return f"waited for {kind} {arg!r}: {int((time.time() - t0) * 1000)} ms"
@@ -706,7 +723,9 @@ class Session:
               if (best && best.innerText.length < document.body.innerText.length * 0.9) panel = best;
             }
           }
-          const m = panel || document.querySelector('main,[role=main],article,#content,#main') || document.body;
+          let m = panel || document.querySelector('main,[role=main],article,#content,#main') || document.body;
+          // some sites have an empty/tiny <main>; fall back to the whole body when it holds most of the text
+          if (!panel && m !== document.body && m.innerText.trim().length < 0.4 * document.body.innerText.trim().length) m = document.body;
           return {text: (m.innerText || '').replace(/\\n{3,}/g, '\\n\\n'), panel: panel ? (panel.getAttribute('aria-label') || panel.tagName.toLowerCase() + '.' + String(panel.className).slice(0, 40)) : ''};
         }"""
         for attempt in range(3):
@@ -730,9 +749,7 @@ class Session:
 
     def cmd_find(self, a, o):
         q = " ".join(a).lower()
-        items, _, same = self._walk("peek")
-        if not same:
-            items, _, _ = self._walk("snap")
+        items, _, _ = self._walk("snap")          # always a fresh walk: field values change without the element list changing
         self.items.update({i["id"]: i for i in items})
         hits = [_fmt_item(i) for i in items if q in i["name"].lower() or q in (i.get("state") or "").lower()]
         txt = ""
@@ -981,8 +998,8 @@ class Session:
                 pass
 
 # ---------- shared parsing (CLI, run files, HTTP all use this) ----------
-BOOL_FLAGS = {"--confirm", "--enter", "--append", "--off", "--all", "--full", "--keep-going", "--json", "--images", "--base64", "--page", "--fields", "--force"}
-VAL_FLAGS = {"--timeout", "--max", "--session", "--out", "--mode", "--from-habit", "--site", "--last", "--outdir"}
+BOOL_FLAGS = {"--allow-repeat", "--confirm", "--enter", "--append", "--off", "--all", "--full", "--keep-going", "--json", "--images", "--base64", "--page", "--fields", "--force"}
+VAL_FLAGS = {"--job", "--run", "--step", "--timeout", "--max", "--session", "--out", "--mode", "--from-habit", "--site", "--last", "--outdir"}
 
 def parse_tokens(tokens):
     args, opts = [], {}

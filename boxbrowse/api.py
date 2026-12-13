@@ -47,9 +47,9 @@ class Browser:
     def timer_start(self, label): return self.act("timer", "start", label)
     def timer_stop(self): return self.act("timer", "stop")
 
-def parse_args(argv, required=()):
+def parse_args(argv, required=(), defaults=None):
     """['--session','x','order=1'] -> ('x', {'order': '1'}); exits with a clear message if required vars are missing."""
-    session, v, i = "default", {}, 0
+    session, v, i = "default", dict(defaults or {}), 0
     while i < len(argv):
         a = argv[i]
         if a == "--session" and i + 1 < len(argv):
